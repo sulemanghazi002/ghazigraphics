@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ghazi Graphics</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Playfair Display', 'Times New Roman', serif;
+        }
+        
+        body {
+            background-color: #0a0a0a;
+            color: #f0e6d2;
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(120, 90, 40, 0.03) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(120, 90, 40, 0.03) 0%, transparent 20%);
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: rgba(10, 10, 10, 0.95);
+            box-shadow: 0 2px 20px rgba(212, 175, 55, 0.15);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: #d4af37;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo span {
+            color: #f0e6d2;
+            margin-left: 5px;
+        }
+        
+        .logo-icon {
+            margin-right: 10px;
+            font-size: 32px;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 30px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: #f0e6d2;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+            font-size: 17px;
+        }
+        
+        .nav-links a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: #d4af37;
+            left: 0;
+            bottom: -5px;
+            transition: width 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: #d4af37;
+        }
+        
+        .nav-links a:hover:after {
+            width: 100%;
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 180px 0 100px;
+            text-align: center;
+            position: relative;
+            background: linear-gradient(rgba(10, 10, 10, 0.9), rgba(10, 10, 10, 0.9));
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h1 {
+            font-size: 58px;
+            margin-bottom: 20px;
+            color: #f0e6d2;
+            text-shadow: 0 2px 10px rgba(212, 175, 55, 0.3);
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        
+        .hero h1 span {
+            color: #d4af37;
+            position: relative;
+        }
+        
+        .hero h1 span:after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #d4af37, transparent);
+            bottom: -5px;
+            left: 0;
+        }
+        
+        .hero p {
+            font-size: 20px;
+            color: #c0b090;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            line-height: 1.8;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 14px 35px;
+            background: linear-gradient(135deg, #d4af37 0%, #b8860b 100%);
+            color: #0a0a0a;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: 0.5s;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.5);
+        }
+        
+        .btn:hover:before {
+            left: 100%;
+        }
+        
+        /* Portfolio Section */
+        .portfolio {
+            padding: 100px 0;
+            background-color: #0f0f0f;
+            position: relative;
+        }
+        
+        .portfolio:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #d4af37, transparent);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            color: #d4af37;
+            font-size: 42px;
+            position: relative;
+            font-weight: 700;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 3px;
+            background: #d4af37;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+        
+        .portfolio-item {
+            background: linear-gradient(145deg, #1a1a1a, #0f0f0f);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+            transition: transform 0.3s;
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            position: relative;
+        }
+        
+        .portfolio-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(212, 175, 55, 0.15);
+            border-color: rgba(212, 175, 55, 0.3);
+        }
+        
+        .portfolio-img {
+            width: 100%;
+            height: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #d4af37;
+            font-size: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .portfolio-img:before {
+            content: '';
+            position: absolute;
+            width: 150%;
+            height: 150%;
+            background: conic-gradient(transparent, transparent, transparent, #d4af37);
+            animation: rotate 4s linear infinite;
+        }
+        
+        .portfolio-img:after {
+            content: '';
+            position: absolute;
+            inset: 2px;
+            background: linear-gradient(45deg, #1a1a1a, #2a2a2a);
+            border-radius: 5px;
+        }
+        
+        .portfolio-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: relative;
+            z-index: 1;
+            transition: transform 0.5s;
+        }
+        
+        .portfolio-item:hover .portfolio-img img {
+            transform: scale(1.05);
+        }
+        
+        .portfolio-content {
+            padding: 25px;
+        }
+        
+        .portfolio-content h3 {
+            margin-bottom: 12px;
+            color: #f0e6d2;
+            font-size: 22px;
+        }
+        
+        .portfolio-content p {
+            color: #c0b090;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+        
+        /* About Section */
+        .about {
+            padding: 100px 0;
+            background-color: #0a0a0a;
+            position: relative;
+        }
+        
+        .about:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #d4af37, transparent);
+        }
+        
+        .about-content {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 50px;
+        }
+        
+        .about-img {
+            flex: 1;
+            min-width: 300px;
+            height: 420px;
+            background: linear-gradient(45deg, #1a1a1a, #2a2a2a);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #d4af37;
+            font-size: 100px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .about-img:before {
+            content: '';
+            position: absolute;
+            width: 150%;
+            height: 150%;
+            background: conic-gradient(transparent, transparent, transparent, #d4af37);
+            animation: rotate 4s linear infinite;
+        }
+        
+        .about-img:after {
+            content: '';
+            position: absolute;
+            inset: 2px;
+            background: linear-gradient(45deg, #1a1a1a, #2a2a2a);
+            border-radius: 10px;
+        }
+        
+        .about-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .about-text h2 {
+            color: #d4af37;
+            margin-bottom: 25px;
+            font-size: 36px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .about-text h2:after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            background: #d4af37;
+            bottom: -8px;
+            left: 0;
+        }
+        
+        .about-text p {
+            color: #c0b090;
+            margin-bottom: 20px;
+            line-height: 1.8;
+            font-size: 17px;
+        }
+        
+        /* Services Section */
+        .services {
+            padding: 100px 0;
+            background-color: #0f0f0f;
+            position: relative;
+        }
+        
+        .services:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #d4af37, transparent);
+        }
+        
+        .services-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            justify-content: center;
+        }
+        
+        .services {
+            background: linear-gradient(145deg, #1a1a1a, #0f0f0f);
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            flex: 1;
+            min-width: 200px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            transition: transform 0.3s;
+        }
+        
+        .services:hover {
+            transform: translateY(-5px);
+            border-color: rgba(212, 175, 55, 0.3);
+        }
+        
+        .services i {
+            font-size: 45px;
+            color: #d4af37;
+            margin-bottom: 20px;
+        }
+        
+        .services h3 {
+            color: #f0e6d2;
+            margin-bottom: 12px;
+            font-size: 22px;
+        }
+        
+        .services p {
+            color: #c0b090;
+            font-size: 16px;
+        }
+        
+        /* Contact Section */
+        .contact {
+            padding: 100px 0;
+            background-color: #0a0a0a;
+            position: relative;
+        }
+        
+        .contact:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #d4af37, transparent);
+        }
+        
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #f0e6d2;
+            font-size: 18px;
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 16px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 8px;
+            font-size: 16px;
+            background-color: #1a1a1a;
+            color: #f0e6d2;
+            transition: border 0.3s, box-shadow 0.3s;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: #d4af37;
+            outline: none;
+            box-shadow: 0 0 10px rgba(212, 175, 55, 极2);
+        }
+        
+        .form-group textarea {
+            height: 180px;
+            resize: vertical;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #080808;
+            color: #c0b090;
+            padding: 60px 0 30px;
+            text-align: center;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+            position: relative;
+        }
+        
+        footer:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #d4af37, transparent);
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .social-links {
+            margin-bottom: 30px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(145deg, #1a1a1a, #0f0f0f);
+            color: #d4af37;
+            font-size: 20px;
+            margin: 0 8px;
+            text-decoration: none;
+            transition: all 0.3s;
+            border-radius: 50%;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .social-links a:hover {
+            color: #0a0a0a;
+            background: linear-gradient(135deg, #d4af37 0%, #b8860b 100%);
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(212, 175, 55, 0.3);
+        }
+        
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            color: #c0b090;
+            font-size: 16px;
+        }
+        
+        .contact-item i {
+            color: #d4af37;
+            font-size: 20px;
+            margin-right: 10px;
+        }
+        
+        .copyright {
+            margin-top: 20px;
+            color: #c0b090;
+            font-size: 16px;
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+            padding-top: 20px;
+            width: 100%;
+        }
+        
+        .copyright a {
+            color: #d4af37;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .copyright a:hover {
+            color: #f0e6d2;
+            text-decoration: underline;
+        }
+        
+        /* Image Instructions */
+        .image-instructions {
+            background: linear-gradient(145deg, #1a1a1a, #0f0f0f);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 4px solid #d4af37;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .image-instructions h3 {
+            color: #d4af37;
+            margin-bottom: 15px;
+            font-size: 22px;
+        }
+        
+        .image-instructions ol {
+            padding-left: 20px;
+            color: #c0b090;
+        }
+        
+        .image-instructions li {
+            margin-bottom: 12px;
+            line-height: 1.6;
+        }
+        
+        .image-instructions code {
+            background-color: #252525;
+            padding: 3px 6px;
+            border-radius: 4px;
+            color: #d4af37;
+            font-family: monospace;
+        }
+        
+        /* Animations */
+        @keyframes rotate {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .fade-in {
+            animation: fadeIn 1s ease-out forwards;
+        }
+        
+        .delay-1 {
+            animation-delay: 0.2s;
+        }
+        
+        .delay-2 {
+            animation-delay: 0.4s;
+        }
+        
+        .delay-3 {
+            animation-delay: 0.6s;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 42px;
+            }
+            
+            .hero p {
+                font-size: 18px;
+            }
+            
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .menu-toggle {
+                display: block;
+            }
+            
+            .section-title {
+                font-size: 36px;
+            }
+            
+            .contact-info {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+        
+        /* Mobile Menu */
+        .menu-toggle {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #f0e6d2;
+        }
+        
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+            
+            .nav-links {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: rgba(10, 10, 10, 0.95);
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+                display: none;
+                backdrop-filter: blur(10px);
+                border-top: 1px solid rgba(212, 175, 55, 0.2);
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .nav-links li {
+                margin: 15px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="#" class="logo">
+                    <i class="fas fa-crown logo-icon"></i>
+                    Ghazi<span>Graphics</span>
+                </a>
+                <div class="menu-toggle" id="menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#portfolio">Portfolio</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="fade-in">Designing <span>Creative</span> Visual Identities</h1>
+                <p class="fade-in delay-1">I’m Suleman Ghazi, a creative designer crafting stunning graphics, distinctive branding, and elegant digital designs with luxurious themes and vibrant accents — bringing your vision to life.</p>
+                <a href="#portfolio" class="btn fade-in delay-2">View My Work</a>
+                
+                <!-- Image Instructions -->
+                <!--<div class="image-instructions fade-in delay-3">
+                    <h3>How to Add Your Images:</h3>
+                    <ol>
+                        <li>For portfolio images: Replace the <code>src</code> attribute in each <code>&lt;img&gt;</code> tag in the portfolio section</li>
+                        <li>For the about section image: Replace the <code>src</code> attribute in the <code>&lt;img&gt;</code> tag in the about section</li>
+                        <li>Make sure your images are optimized for web (use JPEG for photos, PNG for graphics)</li>
+                        <li>Recommended size for portfolio images: 600x400 pixels</li>
+                        <li>Recommended size for about image: 500x600 pixels</li>
+                    </ol>
+                </div>-->
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section class="portfolio" id="portfolio">
+        <div class="container">
+            <h2 class="section-title">My Portfolio</h2>
+            <div class="portfolio-grid">
+                <div class="portfolio-item fade-in">
+                    <div class="portfolio-img">
+                        <!-- Replace this image with your own -->
+                        <img src="https://i.imghippo.com/files/WeK7486WI.jpg" alt="Project 1">
+                    </div>
+                    <div class="portfolio-content">
+                        <h3>Luxury Thumanails</h3>
+                        <p>Elegant thumbnails with premium aesthetics and seamless visual experience.</p>
+                    </div>
+                </div>
+                <div class="portfolio-item fade-in delay-1">
+                    <div class="portfolio-img">
+                        <!-- Replace this image with your own -->
+                        <img src="https://i.imghippo.com/files/vPhm6928Eg.jpg" alt="Project 2">
+                    </div>
+                    <div class="portfolio-content">
+                        <h3>Social Media Posts</h3>
+                        <p>Sophisticated Design. Seamless Navigation.</p>
+                    </div>
+                </div>
+                <div class="portfolio-item fade-in delay-2">
+                    <div class="portfolio-img">
+                        <!-- Replace this image with your own -->
+                        <img src="https://i.imghippo.com/files/BjA4532xf.jpeg" alt="Project 3">
+                    </div>
+                    <div class="portfolio-content">
+                        <h3>Brand Identity</h3>
+                        <p>Complete branding package with luxurious visual identity.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+            <div class="about-content">
+                <div class="about-img">
+                    <!-- Replace this image with your own -->
+                    <img src="https://i.imghippo.com/files/knI9299BAA.jpg" alt="About Me">
+                </div>
+                <div class="about-text">
+                    <h2>Modern & Minimalist</h2>
+                    <p>I am Suleman Ghazi, a passionate graphic designer with over 3 years of experience in creating elegant and impactful visual designs. My expertise lies in crafting unique, creative, and functional graphics that elevate brands, with a strong focus on modern aesthetics and user-centered design.</p>
+                    <p>My design philosophy is built on creating visuals that are both captivating and purposeful. I believe great design goes beyond aesthetics — it should communicate clearly, inspire creativity, and deliver a seamless experience that connects with people.</p>
+                    <p>Beyond designing, I actively explore emerging design tools, study the latest creative trends, and continuously refine my craft to deliver fresh, innovative, and impactful designs.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <h2 class="section-title">My Services</h2>
+            <div class="serviecs-container">
+                <div class="services fade-in">
+                    <i class="fas fa-images"></i>
+                    <h3>Thumanails</h3>
+                    <p>Creative Thumbnails for Every Category — Gaming, Tech, Semantic & Beyond.</p>
+                </div>
+                <div class="services fade-in delay-1">
+                    <i class="fas fa-share-alt"></i>
+                    <h3>Social Media Posts</h3>
+                    <p>Elegant, Engaging, and Interactive Posts — Perfect for Your Pages & Websites.</p>
+                </div>
+                <div class="services fade-in delay-2">
+                    <i class="fas fa-file-alt"></i>
+                    <h3>Print Media</h3>
+                    <p>Innovative Print Designs to Elevate and Expand Your Brand.</p>
+                </div>
+                <div class="services fade-in delay-3">
+                    <i class="fas fa-paint-brush"></i>
+                    <h3>Logo & Visiting Cards</h3>
+                    <p>Designing brands with a touch of luxury.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+   <section class="contact" id="contact">
+  <div class="container">
+    <h2 class="section-title">Get In Touch</h2>
+    <p class="section-subtitle">We’d love to hear from you — fill out the form below and let’s create something amazing together.</p>
+
+    <iframe
+      title="Contact Us Form"
+      src="https://form.jotform.com/mrt97172/contact-us-page"
+      width="100%"
+      height="600"
+      frameborder="0"
+      style="border:none; overflow:hidden;"
+      allowfullscreen>
+    </iframe>
+  </div>
+</section>
+
+
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="social-links">
+                    <a href="https://www.facebook.com/share/1Eb6GSNe2Q/"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/itx._ghazi?igsh=eHJ6a2VmdmF2MGMy"><i class="fab fa-instagram"></i></a>
+                    <!--<a href="#"><i class="fab fa-twitter"></i></a>-->
+                    <a href="https://www.linkedin.com/in/suleman-ghazi-87a402326?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="https://www.tiktok.com/@business_figures?_t=ZN-8zM51xes0zW&_r=1"><i class="fab fa-tiktok"></i></a>
+                </div>
+                
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>sulemanghazi900@gmail.com</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <span>+44 (7440) 100811</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>No Ofiice Right Now</span>
+                    </div>
+                </div>
+                
+                <div class="copyright">
+                    <p>&copy; 2025 Elegant Portfolio. All rights reserved. | Designed with <i class="fas fa-heart" style="color: #d4af37;"></i> by <a href="#">Suleman Ghazi</a></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle functionality
+        document.getElementById('menu-toggle').addEventListener('click', function() {
+            document.getElementById('nav-links').classList.toggle('active');
+        });
+        
+        // Close menu when clicking on a link
+        const navLinks = document.querySelectorAll('.nav-links a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('nav-links').classList.remove('active');
+            });
+        });
+        
+        // Form submission
+        const contactForm = document.querySelector('.contact-form');
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your message! I will get back to you soon.');
+            contactForm.reset();
+        });
+        
+        // Add animation on scroll
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.portfolio-item, .services').forEach(item => {
+            observer.observe(item);
+        });
+    </script>
+</body>
+</html>
